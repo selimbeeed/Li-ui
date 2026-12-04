@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'LiquidBounce-Android-Zalith-GitHub.zip'
+      - 'LiquidBounce-Android-Zalith-GitHub(1).zip'
       - '.github/workflows/android-zalith-build.yml'
 
 jobs:
@@ -24,7 +24,7 @@ jobs:
       - name: Extract source
         run: |
           mkdir source
-          unzip -q LiquidBounce-Android-Zalith-GitHub.zip -d source
+          unzip -q 'LiquidBounce-Android-Zalith-GitHub(1).zip' -d source
           GRADLEW="$(find source -type f -name gradlew -print -quit)"
           if [ -z "$GRADLEW" ]; then
             echo "gradlew bulunamadi"
