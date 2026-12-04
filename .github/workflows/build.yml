@@ -1,0 +1,29 @@
+name: Android Build
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and check patch
+        run: |
+          unzip -q -o LiquidBounce-0.36.0-android-patched.zip
+          test -f LiquidBounce-0.36.0/src/main/kotlin/net/ccbluex/liquidbounce/integration/screen/impl/nativegui/NativeClickGuiScreen.kt || { echo "HATA: yamali zip degil"; exit 1; }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build (3 deneme)
+        working-directory: LiquidBounce-0.36.0
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3; do
+            ./gradlew build -x test -x detekt --no-daemon && exit 0
+            echo "Deneme $i basarisiz, tekrar deneniyor"; sleep 30
+          done
+          exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: liquidbounce-android
+          path: LiquidBounce-0.36.0/build/libs/*.jar
+          
